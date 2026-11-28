@@ -1,0 +1,14 @@
+name: Linux desktop tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        qt: [qtbase5-dev, qt6-base-dev]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y "$QT_PACKAGE"
+        env:
+          QT_PACKAGE: ${{ matrix.qt }}
+      - run: bash scripts/check-linux.sh

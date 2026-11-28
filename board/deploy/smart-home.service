@@ -1,0 +1,18 @@
+[Unit]
+Description=Qt Smart Home device service
+After=network.target
+
+[Service]
+Type=simple
+User=smarthome
+Group=smarthome
+EnvironmentFile=/etc/smart-home.env
+ExecStart=/opt/smart-home/bin/home_server --backend linux --host ${HOME_LISTEN} --port 8765 --led-path ${HOME_LED_BRIGHTNESS} --sensor-program /opt/smart-home/bin/home_sensor --timeout-ms 1800
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
